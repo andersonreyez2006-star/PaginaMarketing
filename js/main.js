@@ -118,9 +118,18 @@ if (campaignCarousel) {
     const campaignTrack = campaignCarousel.querySelector(".campaign-track");
     const campaignSet = campaignCarousel.querySelector(".campaign-set");
     const playButton = campaignCarousel.querySelector(".campaign-play");
+    const campaignImages = Array.from(campaignSet.querySelectorAll("img"));
+    const campaignSelectors = campaignCarousel.querySelector(".campaign-selectors");
+    const campaignDialog = campaignCarousel.querySelector(".campaign-dialog");
+    const dialogImage = campaignDialog.querySelector(".campaign-dialog-image");
+    const dialogCount = campaignDialog.querySelector(".campaign-dialog-count");
+    const closeDialogButton = campaignDialog.querySelector(".campaign-dialog-close");
+    const previousDialogButton = campaignDialog.querySelector(".campaign-dialog-previous");
+    const nextDialogButton = campaignDialog.querySelector(".campaign-dialog-next");
     const duplicateSet = campaignSet.cloneNode(true);
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let userPaused = reducedMotionQuery.matches;
+    let selectedCampaign = 0;
 
     duplicateSet.setAttribute("aria-hidden", "true");
     duplicateSet.querySelectorAll("img").forEach((image) => {
@@ -128,10 +137,39 @@ if (campaignCarousel) {
     });
     campaignTrack.append(duplicateSet);
 
+    campaignImages.forEach((image, index) => {
+        const selector = document.createElement("button");
+        selector.type = "button";
+        selector.className = "campaign-selector";
+        selector.setAttribute("aria-label", `Seleccionar campaña ${index + 1}`);
+        selector.addEventListener("click", () => openCampaign(index));
+        campaignSelectors.append(selector);
+    });
+
     function updateMarqueeSpeed() {
         const setWidth = campaignSet.getBoundingClientRect().width;
         if (setWidth > 0) {
             campaignTrack.style.setProperty("--campaign-duration", `${setWidth / 24}s`);
+        }
+    }
+
+    function openCampaign(index) {
+        selectedCampaign = (index + campaignImages.length) % campaignImages.length;
+        const selectedImage = campaignImages[selectedCampaign];
+        dialogImage.src = selectedImage.currentSrc || selectedImage.src;
+        dialogImage.alt = selectedImage.alt;
+        dialogImage.width = selectedImage.width;
+        dialogImage.height = selectedImage.height;
+        dialogCount.textContent = `${String(selectedCampaign + 1).padStart(2, "0")} / ${String(campaignImages.length).padStart(2, "0")}`;
+        Array.from(campaignSelectors.children).forEach((selector, selectorIndex) => {
+            if (selectorIndex === selectedCampaign) {
+                selector.setAttribute("aria-current", "true");
+            } else {
+                selector.removeAttribute("aria-current");
+            }
+        });
+        if (!campaignDialog.open) {
+            campaignDialog.showModal();
         }
     }
 
@@ -148,6 +186,22 @@ if (campaignCarousel) {
         campaignCarousel.classList.remove("is-focus-paused");
         updatePauseState();
     });
+
+    campaignCarousel.querySelectorAll(".campaign-select").forEach((button, index) => {
+        button.addEventListener("click", () => openCampaign(index));
+    });
+    closeDialogButton.addEventListener("click", () => campaignDialog.close());
+    previousDialogButton.addEventListener("click", () => openCampaign(selectedCampaign - 1));
+    nextDialogButton.addEventListener("click", () => openCampaign(selectedCampaign + 1));
+    campaignDialog.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            openCampaign(selectedCampaign - 1);
+        } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            openCampaign(selectedCampaign + 1);
+        }
+    });
     campaignCarousel.addEventListener("focusin", () => {
         campaignCarousel.classList.add("is-focus-paused");
     });
@@ -157,6 +211,10 @@ if (campaignCarousel) {
         }
     });
     playButton.disabled = reducedMotionQuery.matches;
+    campaignDialog.addEventListener("close", () => {
+        const selectedButton = campaignSet.querySelectorAll(".campaign-select")[selectedCampaign];
+        selectedButton.focus();
+    });
     updatePauseState();
     updateMarqueeSpeed();
     window.addEventListener("resize", updateMarqueeSpeed);

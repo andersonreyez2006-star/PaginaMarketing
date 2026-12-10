@@ -60,33 +60,60 @@
                         <div class="campaign-track">
                             <div class="campaign-set">
                                 <figure class="campaign-slide">
-                                    <img src="img/imagen1.jpeg" alt="De Roma a la Toscana: el viaje continúa con Hertz." width="1200" height="1600">
+                                    <button class="campaign-select" type="button" aria-label="Ver campaña: De Roma a la Toscana">
+                                        <img src="img/imagen1.jpeg" alt="De Roma a la Toscana: el viaje continúa con Hertz." width="1200" height="1600">
+                                    </button>
                                 </figure>
                                 <figure class="campaign-slide">
-                                    <img src="img/imagen2.jpeg" alt="Diciembre no se improvisa: planifica tus vacaciones con Hertz." width="900" height="1600">
+                                    <button class="campaign-select" type="button" aria-label="Ver campaña: Diciembre no se improvisa">
+                                        <img src="img/imagen2.jpeg" alt="Diciembre no se improvisa: planifica tus vacaciones con Hertz." width="900" height="1600">
+                                    </button>
                                 </figure>
                                 <figure class="campaign-slide">
-                                    <img src="img/imagen3.jpeg" alt="Más anticipación, más posibilidades para tus vacaciones de diciembre." width="900" height="1600">
+                                    <button class="campaign-select" type="button" aria-label="Ver campaña: Más anticipación, más posibilidades">
+                                        <img src="img/imagen3.jpeg" alt="Más anticipación, más posibilidades para tus vacaciones de diciembre." width="900" height="1600">
+                                    </button>
                                 </figure>
                                 <figure class="campaign-slide">
-                                    <img src="img/imagen4.jpeg" alt="Enero tiene planes para vos: playas, ciudades y nuevas rutas." width="900" height="1600">
+                                    <button class="campaign-select" type="button" aria-label="Ver campaña: Enero tiene planes para vos">
+                                        <img src="img/imagen4.jpeg" alt="Enero tiene planes para vos: playas, ciudades y nuevas rutas." width="900" height="1600">
+                                    </button>
                                 </figure>
                                 <figure class="campaign-slide">
-                                    <img src="img/imagen5.jpeg" alt="Enero se planea desde ahora: anticipa tu reserva." width="900" height="1600">
+                                    <button class="campaign-select" type="button" aria-label="Ver campaña: Enero se planea desde ahora">
+                                        <img src="img/imagen5.jpeg" alt="Enero se planea desde ahora: anticipa tu reserva." width="900" height="1600">
+                                    </button>
                                 </figure>
                                 <figure class="campaign-slide">
-                                    <img src="img/imagen6.jpeg" alt="Barcelona no empieza al aterrizar: reserva con anticipación con Hertz." width="1200" height="1600">
+                                    <button class="campaign-select" type="button" aria-label="Ver campaña: Barcelona no empieza al aterrizar">
+                                        <img src="img/imagen6.jpeg" alt="Barcelona no empieza al aterrizar: reserva con anticipación con Hertz." width="1200" height="1600">
+                                    </button>
                                 </figure>
                                 <figure class="campaign-slide">
-                                    <img src="img/imagen7.jpeg" alt="Miami en grupo: compara opciones antes de hacer las maletas." width="1200" height="1600">
+                                    <button class="campaign-select" type="button" aria-label="Ver campaña: Miami en grupo">
+                                        <img src="img/imagen7.jpeg" alt="Miami en grupo: compara opciones antes de hacer las maletas." width="1200" height="1600">
+                                    </button>
                                 </figure>
                             </div>
                         </div>
                     </div>
                     <div class="campaign-controls">
                         <span>Recorrido continuo · 7 campañas</span>
+                        <div class="campaign-selectors" role="group" aria-label="Seleccionar campaña"></div>
                         <button class="campaign-play" type="button" aria-label="Pausar carrusel" aria-pressed="false">Ⅱ</button>
                     </div>
+
+                    <dialog class="campaign-dialog" aria-label="Vista de campaña">
+                        <div class="campaign-dialog-top">
+                            <span class="campaign-dialog-count" aria-live="polite" aria-atomic="true"></span>
+                            <button class="campaign-dialog-close" type="button" aria-label="Cerrar vista">×</button>
+                        </div>
+                        <div class="campaign-dialog-content">
+                            <button class="campaign-dialog-arrow campaign-dialog-previous" type="button" aria-label="Campaña anterior">←</button>
+                            <img class="campaign-dialog-image" src="img/imagen1.jpeg" alt="">
+                            <button class="campaign-dialog-arrow campaign-dialog-next" type="button" aria-label="Campaña siguiente">→</button>
+                        </div>
+                    </dialog>
                 </div>
             </div>
         </section>
