@@ -50,26 +50,14 @@ h1,h2,h3{font-family:var(--font)}
 .button-light{color:var(--ink);background:#e2e8f0}
 .button-light:hover{background:#f8fafc}
 
-.hero-art{position:relative;justify-self:end;width:min(100%,490px);height:370px;overflow:hidden;border:2px solid rgb(148 163 184 / 45%);border-radius:48% 48% 16px 16px;background:linear-gradient(160deg,#1e3a8a 0%,#64748b 52%,#cbd5e1 100%);box-shadow:0 22px 50px rgb(9 17 34 / 42%);animation:hero-art-enter 1s .12s cubic-bezier(.2,.75,.25,1) both}
-.sun{position:absolute;top:52px;right:68px;width:76px;height:76px;border-radius:50%;background:#e2e8f0;box-shadow:0 0 48px rgb(226 232 240 / 60%);animation:sun-breathe 3.8s ease-in-out infinite alternate}
-.mountain{position:absolute;bottom:60px;width:0;height:0;border-right:260px solid transparent;border-bottom:230px solid #1e3557;border-left:260px solid transparent}
-.mountain-back{right:-110px;bottom:76px;border-right-width:210px;border-bottom-width:190px;border-left-width:210px;border-bottom-color:#475569;animation:mountain-drift 7s ease-in-out infinite alternate}
-.mountain-front{left:-125px;animation:mountain-drift 5.5s 1s ease-in-out infinite alternate-reverse}
-.road{position:absolute;right:61px;bottom:-156px;width:200px;height:300px;transform:rotate(19deg);border-radius:50% 50% 0 0;background:#0f1d3a}
-.road-line{position:absolute;right:151px;bottom:1px;width:5px;height:80px;transform:rotate(19deg);border-radius:4px;background:#93c5fd}
-
-.destination-card{position:absolute;top:38px;left:28px;display:grid;gap:6px;border:1px solid rgb(226 232 240 / 45%);border-left:4px solid #60a5fa;border-radius:10px;padding:13px 17px;background:rgb(15 29 58 / 55%);backdrop-filter:blur(12px);animation:destination-float 3.2s ease-in-out infinite alternate}
-.destination-card span{font-size:.58rem;letter-spacing:.13em;color:#cbd5e1}
-.destination-card strong{font-family:var(--font);font-size:1.02rem;color:#fff}
+.hero-art{position:relative;justify-self:end;width:min(100%,560px);height:auto;aspect-ratio:16/9;overflow:hidden;border:2px solid rgb(148 163 184 / 45%);border-radius:16px;background:#0b172b;box-shadow:0 22px 50px rgb(9 17 34 / 42%);animation:hero-art-enter 1s .12s cubic-bezier(.2,.75,.25,1) both}
+.hero-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 
 .scroll-cue{position:absolute;bottom:22px;left:max(7vw,calc((100vw - 1160px)/2));color:#cbd5e1;font-size:.73rem;letter-spacing:.09em;text-transform:uppercase}
 .scroll-cue span{margin-right:8px;color:#93c5fd;font-size:1rem;display:inline-block;animation:scroll-arrow 1.2s ease-in-out infinite}
 
 @keyframes hero-copy-enter{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 @keyframes hero-art-enter{from{opacity:0;transform:translateX(40px) scale(.96)}to{opacity:1;transform:translateX(0) scale(1)}}
-@keyframes sun-breathe{from{transform:scale(.94);box-shadow:0 0 32px rgb(226 232 240 / 40%)}to{transform:scale(1.06);box-shadow:0 0 65px rgb(226 232 240 / 70%)}}
-@keyframes mountain-drift{from{transform:translateX(-8px)}to{transform:translateX(10px)}}
-@keyframes destination-float{from{transform:translateY(-5px) rotate(-1deg)}to{transform:translateY(7px) rotate(1deg)}}
 @keyframes scroll-arrow{0%,100%{transform:translateY(-2px)}50%{transform:translateY(5px)}}
 
 /* Carrusel de campañas */
@@ -211,7 +199,7 @@ h1,h2,h3{font-family:var(--font)}
 
 @media (max-width:800px){
   .hero{grid-template-columns:1fr;gap:36px;padding:52px 7% 68px}
-  .hero-art{justify-self:center;width:min(100%,490px);height:295px}
+  .hero-art{justify-self:center;width:min(100%,560px)}
   .scroll-cue{left:7%}
   .campaigns{padding:44px 0 48px}
   .campaigns-heading{align-items:flex-start;flex-direction:column;gap:10px}
@@ -238,8 +226,7 @@ h1,h2,h3{font-family:var(--font)}
   .brand{width:205px;height:84px;padding:8px 13px;border-radius:14px}
   .hero{padding-top:44px}
   .hero h1{font-size:clamp(2.4rem,11.5vw,3.7rem)}
-  .hero-art{height:240px}
-  .sun{top:38px;right:45px;width:60px;height:60px}
+  .hero-art{width:100%;border-radius:12px}
   .campaigns-inner{padding-right:14px;padding-left:14px}
   .campaign-viewport{height:clamp(230px,68vw,300px)}
   .campaign-carousel{padding-right:8px;padding-left:8px}
@@ -265,6 +252,6 @@ h1,h2,h3{font-family:var(--font)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
-  body::before,body::after,.hero-copy,.hero-art,.sun,.mountain-back,.mountain-front,.destination-card,.scroll-cue span,.site-footer *{animation:none}
+  body::before,body::after,.hero-copy,.hero-art,.scroll-cue span,.site-footer *{animation:none}
   .campaign-track{animation:none!important;will-change:auto}
 }
