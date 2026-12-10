@@ -42,7 +42,7 @@ button {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 112px;
+    min-height: 188px;
     padding: 10px max(6vw, calc((100vw - 1200px) / 2));
     background: var(--white);
 }
@@ -50,8 +50,8 @@ button {
 .brand {
     display: inline-flex;
     align-items: center;
-    width: 180px;
-    height: 102px;
+    width: 230px;
+    height: 168px;
     overflow: hidden;
 }
 
@@ -713,13 +713,13 @@ h3 {
 
 @media (max-width: 800px) {
     .site-header {
-        min-height: 100px;
+        min-height: 164px;
         padding: 8px 6%;
     }
 
     .brand {
-        width: 150px;
-        height: 84px;
+        width: 200px;
+        height: 146px;
     }
 
     .menu-toggle {
