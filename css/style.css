@@ -15,8 +15,8 @@ button{font:inherit}
 h1,h2,h3,p{margin-top:0}
 h1,h2,h3{font-family:var(--font)}
 
-/* Encabezado 100% cubierto de celeste con logo y nav integrados */
-.site-header{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;min-height:152px;padding:14px max(5vw,calc((100vw - 1260px)/2));background:linear-gradient(120deg,#bfdbfe 0%,#93c5fd 52%,#60a5fa 100%);border-bottom:3px solid var(--sky-deep);box-shadow:0 12px 30px rgb(15 29 58 / 14%)}
+/* Encabezado dorado para contrastar con el hero azul marino */
+.site-header{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;min-height:152px;padding:14px max(5vw,calc((100vw - 1260px)/2));background:linear-gradient(120deg,#f6dfaa 0%,#eac879 52%,#dcae58 100%);border-bottom:3px solid #b68a3d;box-shadow:0 12px 30px rgb(15 29 58 / 16%)}
 
 .brand{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:280px;height:122px;padding:12px 18px;border:1px solid rgb(255 255 255 / 88%);border-radius:18px;background:linear-gradient(145deg,#fff 0%,#f4f8fc 100%);box-shadow:0 10px 26px rgb(17 24 63 / 16%),inset 0 1px 0 rgb(255 255 255 / 90%);overflow:hidden;transition:box-shadow .26s ease,transform .26s ease}
 .brand::after{position:absolute;right:14px;bottom:0;left:14px;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,var(--crimson),var(--gold));content:""}
@@ -169,7 +169,7 @@ h1,h2,h3{font-family:var(--font)}
   .brand{width:250px;height:98px;padding:10px 16px}
   .menu-toggle{display:grid;gap:5px;width:48px;height:48px;place-content:center;border:1px solid rgb(15 29 58 / 22%);border-radius:12px;background:rgb(255 255 255 / 88%);box-shadow:0 6px 14px rgb(15 29 58 / 14%);cursor:pointer}
   .menu-toggle span:not(.sr-only){display:block;width:19px;height:2px;border-radius:2px;background:var(--navy)}
-  .site-nav{position:absolute;top:100%;right:0;left:0;display:none;flex:none;flex-direction:column;align-items:stretch;gap:6px;padding:14px 5% 18px;border-top:1px solid rgb(15 29 58 / 14%);border-bottom:3px solid var(--sky-deep);background:linear-gradient(180deg,#bfdbfe 0%,#93c5fd 100%);box-shadow:0 16px 32px rgb(15 29 58 / 20%)}
+  .site-nav{position:absolute;top:100%;right:0;left:0;display:none;flex:none;flex-direction:column;align-items:stretch;gap:6px;padding:14px 5% 18px;border-top:1px solid rgb(15 29 58 / 14%);border-bottom:3px solid #b68a3d;background:linear-gradient(180deg,#f6dfaa 0%,#eac879 100%);box-shadow:0 16px 32px rgb(15 29 58 / 20%)}
   .site-nav.is-open{display:flex}
   .site-nav>a{padding:12px 14px;border-bottom:1px solid rgb(15 29 58 / 12%);border-radius:10px}
   .site-nav>a:last-of-type{border-bottom:0}
