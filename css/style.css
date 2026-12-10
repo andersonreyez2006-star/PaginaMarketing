@@ -2,8 +2,8 @@
     color-scheme: light;
     --ink: #17213d;
     --muted: #667087;
-    --blue: #252f7d;
-    --blue-dark: #19225e;
+    --blue: #1c245f;
+    --blue-dark: #11183f;
     --lime: #d7ed6d;
     --paper: #f7f8f3;
     --white: #fff;
@@ -42,7 +42,7 @@ button {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 92px;
+    min-height: 112px;
     padding: 10px max(6vw, calc((100vw - 1200px) / 2));
     background: var(--white);
 }
@@ -50,8 +50,8 @@ button {
 .brand {
     display: inline-flex;
     align-items: center;
-    width: 120px;
-    height: 66px;
+    width: 180px;
+    height: 102px;
     overflow: hidden;
 }
 
@@ -713,13 +713,13 @@ h3 {
 
 @media (max-width: 800px) {
     .site-header {
-        min-height: 78px;
+        min-height: 100px;
         padding: 8px 6%;
     }
 
     .brand {
-        width: 105px;
-        height: 59px;
+        width: 150px;
+        height: 84px;
     }
 
     .menu-toggle {
