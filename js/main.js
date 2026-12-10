@@ -111,3 +111,53 @@ if (!prefersReducedMotion) {
         revealTargets.forEach((element) => element.classList.add("is-visible"));
     }
 }
+
+const campaignCarousel = document.querySelector(".campaign-carousel");
+
+if (campaignCarousel) {
+    const campaignTrack = campaignCarousel.querySelector(".campaign-track");
+    const campaignSet = campaignCarousel.querySelector(".campaign-set");
+    const playButton = campaignCarousel.querySelector(".campaign-play");
+    const duplicateSet = campaignSet.cloneNode(true);
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let userPaused = reducedMotionQuery.matches;
+
+    duplicateSet.setAttribute("aria-hidden", "true");
+    duplicateSet.querySelectorAll("img").forEach((image) => {
+        image.alt = "";
+    });
+    campaignTrack.append(duplicateSet);
+
+    function updateMarqueeSpeed() {
+        const setWidth = campaignSet.getBoundingClientRect().width;
+        if (setWidth > 0) {
+            campaignTrack.style.setProperty("--campaign-duration", `${setWidth / 24}s`);
+        }
+    }
+
+    function updatePauseState() {
+        campaignCarousel.classList.toggle("is-user-paused", userPaused);
+        playButton.setAttribute("aria-pressed", String(userPaused));
+        playButton.setAttribute("aria-label", userPaused ? "Reanudar carrusel" : "Pausar carrusel");
+        playButton.textContent = userPaused ? "▶" : "Ⅱ";
+    }
+
+    playButton.disabled = prefersReducedMotion;
+    playButton.addEventListener("click", () => {
+        userPaused = !userPaused;
+        campaignCarousel.classList.remove("is-focus-paused");
+        updatePauseState();
+    });
+    campaignCarousel.addEventListener("focusin", () => {
+        campaignCarousel.classList.add("is-focus-paused");
+    });
+    campaignCarousel.addEventListener("focusout", (event) => {
+        if (!campaignCarousel.contains(event.relatedTarget)) {
+            campaignCarousel.classList.remove("is-focus-paused");
+        }
+    });
+    playButton.disabled = reducedMotionQuery.matches;
+    updatePauseState();
+    updateMarqueeSpeed();
+    window.addEventListener("resize", updateMarqueeSpeed);
+}
