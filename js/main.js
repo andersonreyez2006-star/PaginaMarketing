@@ -78,3 +78,36 @@ editableElements.forEach((element) => {
 });
 
 loadSavedContent();
+
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!prefersReducedMotion) {
+    const revealTargets = document.querySelectorAll(
+        ".section-heading, .intro-copy, .experience, .purpose-card, .section-title, " +
+        ".service-card, .requirements-intro, .accordion, .extra-copy, .add-info-card, " +
+        ".closing h2, .closing .button"
+    );
+
+    revealTargets.forEach((element, index) => {
+        element.classList.add("reveal");
+        element.style.setProperty("--reveal-delay", `${(index % 3) * 90}ms`);
+    });
+
+    if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px"
+        });
+
+        revealTargets.forEach((element) => revealObserver.observe(element));
+    } else {
+        revealTargets.forEach((element) => element.classList.add("is-visible"));
+    }
+}
