@@ -4,7 +4,7 @@
     --muted: #667087;
     --blue: #1c245f;
     --blue-dark: #11183f;
-    --lime: #d7ed6d;
+    --lime: #c9c9c6;
     --paper: #f7f8f3;
     --white: #fff;
     --line: #e4e7e1;
@@ -192,7 +192,7 @@ h3 {
 }
 
 .button-light:hover {
-    background: #e4f59c;
+    background: #cdcec9;
 }
 
 .hero-art {
@@ -378,7 +378,7 @@ h3 {
 
 .purpose-vision {
     color: var(--ink);
-    background: #e8edcf;
+    background: #cececb;
 }
 
 .card-number,
@@ -648,9 +648,9 @@ h3 {
 }
 
 .site-footer {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
     align-items: center;
-    justify-content: space-between;
     gap: 25px;
     padding: 25px max(6vw, calc((100vw - 1200px) / 2));
     background: var(--white);
@@ -662,10 +662,27 @@ h3 {
 }
 
 .site-footer p,
-.site-footer > a:last-child {
+.site-footer > a:last-child,
+.footer-contacts span {
     margin: 0;
     color: var(--muted);
     font-size: .75rem;
+}
+
+.footer-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.footer-contacts strong {
+    margin-bottom: 2px;
+    color: var(--ink);
+    font-size: .8rem;
+}
+
+.footer-contacts span {
+    min-width: 180px;
 }
 
 [data-editable][contenteditable="true"] {
@@ -872,8 +889,8 @@ h3 {
     }
 
     .site-footer {
+        grid-template-columns: 1fr;
         align-items: flex-start;
-        flex-direction: column;
         gap: 9px;
         padding: 22px 7%;
     }
