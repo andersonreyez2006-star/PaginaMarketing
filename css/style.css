@@ -15,16 +15,18 @@ button{font:inherit}
 h1,h2,h3,p{margin-top:0}
 h1,h2,h3{font-family:var(--font)}
 
-/* Encabezado 100% cubierto de celeste con logo y nav integrados */
-.site-header{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;min-height:152px;padding:14px max(5vw,calc((100vw - 1260px)/2));background:linear-gradient(120deg,#bfdbfe 0%,#93c5fd 52%,#60a5fa 100%);border-bottom:3px solid var(--sky-deep);box-shadow:0 12px 30px rgb(15 29 58 / 14%)}
+/* Encabezado azul intenso para contrastar con el hero azul marino */
+.site-header{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;min-height:152px;padding:14px max(5vw,calc((100vw - 1260px)/2));background:linear-gradient(120deg,#2d78b7 0%,#246aa7 52%,#1d5e98 100%);border-bottom:3px solid #164b78;box-shadow:0 12px 30px rgb(15 29 58 / 20%)}
 
-.brand{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:flex-start;flex-shrink:0;width:340px;height:122px;padding:4px 20px 4px 0;border-right:1px solid rgb(15 29 58 / 18%);background:transparent;overflow:visible}
-.brand img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 8px rgb(15 29 58 / 16%));transition:transform .26s ease}
-.brand:hover img{transform:scale(1.04)}
+.brand{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:280px;height:122px;padding:12px 18px;border:1px solid rgb(255 255 255 / 88%);border-radius:18px;background:linear-gradient(145deg,#fff 0%,#f4f8fc 100%);box-shadow:0 10px 26px rgb(17 24 63 / 16%),inset 0 1px 0 rgb(255 255 255 / 90%);overflow:hidden;transition:box-shadow .26s ease,transform .26s ease}
+.brand::after{position:absolute;right:14px;bottom:0;left:14px;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,var(--crimson),var(--gold));content:""}
+.brand img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px rgb(17 24 63 / 10%));transition:transform .26s ease}
+.brand:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgb(17 24 63 / 21%),inset 0 1px 0 rgb(255 255 255 / 90%)}
+.brand:hover img{transform:scale(1.025)}
 
-.site-nav{position:relative;z-index:1;display:flex;align-items:center;flex:1;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:6px 0 6px 12px;background:transparent;font-size:.9rem;font-weight:700;color:var(--navy)}
-.site-nav>a{position:relative;padding:10px 15px;border-radius:10px;color:var(--navy);transition:color .2s ease,background-color .2s ease,transform .2s ease}
-.site-nav>a::after{content:"";position:absolute;left:15px;right:15px;bottom:5px;height:2px;border-radius:2px;background:var(--navy);transform:scaleX(0);transform-origin:center;transition:transform .22s ease}
+.site-nav{position:relative;z-index:1;display:flex;align-items:center;flex:1;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:6px 0 6px 12px;background:transparent;font-size:.9rem;font-weight:700;color:var(--white)}
+.site-nav>a{position:relative;padding:10px 15px;border-radius:10px;color:var(--white);transition:color .2s ease,background-color .2s ease,transform .2s ease}
+.site-nav>a::after{content:"";position:absolute;left:15px;right:15px;bottom:5px;height:2px;border-radius:2px;background:var(--white);transform:scaleX(0);transform-origin:center;transition:transform .22s ease}
 .site-nav>a:hover,.site-nav>a:focus-visible{color:var(--white);background:rgb(15 29 58 / 86%);transform:translateY(-1px)}
 .site-nav>a:hover::after,.site-nav>a:focus-visible::after{background:var(--sky-light);transform:scaleX(1)}
 
@@ -164,12 +166,12 @@ h1,h2,h3{font-family:var(--font)}
 
 @media (max-width:960px){
   .site-header{gap:12px;min-height:126px;padding:14px 5% 12px}
-  .brand{width:265px;height:98px;padding-right:12px;border-right:0}
+  .brand{width:250px;height:98px;padding:10px 16px}
   .menu-toggle{display:grid;gap:5px;width:48px;height:48px;place-content:center;border:1px solid rgb(15 29 58 / 22%);border-radius:12px;background:rgb(255 255 255 / 88%);box-shadow:0 6px 14px rgb(15 29 58 / 14%);cursor:pointer}
   .menu-toggle span:not(.sr-only){display:block;width:19px;height:2px;border-radius:2px;background:var(--navy)}
-  .site-nav{position:absolute;top:100%;right:0;left:0;display:none;flex:none;flex-direction:column;align-items:stretch;gap:6px;padding:14px 5% 18px;border-top:1px solid rgb(15 29 58 / 14%);border-bottom:3px solid var(--sky-deep);background:linear-gradient(180deg,#bfdbfe 0%,#93c5fd 100%);box-shadow:0 16px 32px rgb(15 29 58 / 20%)}
+  .site-nav{position:absolute;top:100%;right:0;left:0;display:none;flex:none;flex-direction:column;align-items:stretch;gap:6px;padding:14px 5% 18px;border-top:1px solid rgb(255 255 255 / 24%);border-bottom:3px solid #164b78;background:linear-gradient(180deg,#2d78b7 0%,#1d5e98 100%);box-shadow:0 16px 32px rgb(15 29 58 / 24%)}
   .site-nav.is-open{display:flex}
-  .site-nav>a{padding:12px 14px;border-bottom:1px solid rgb(15 29 58 / 12%);border-radius:10px}
+  .site-nav>a{padding:12px 14px;border-bottom:1px solid rgb(255 255 255 / 22%);border-radius:10px}
   .site-nav>a:last-of-type{border-bottom:0}
   .site-nav>a::after{display:none}
   .edit-toggle{align-self:stretch;margin-left:0;margin-top:8px;text-align:center}
@@ -192,7 +194,7 @@ h1,h2,h3{font-family:var(--font)}
 }
 
 @media (max-width:560px){
-  .brand{width:220px;height:84px}
+  .brand{width:205px;height:84px;padding:8px 13px;border-radius:14px}
   .hero{padding-top:44px}
   .hero h1{font-size:clamp(2.4rem,11.5vw,3.7rem)}
   .hero-art{height:240px}
